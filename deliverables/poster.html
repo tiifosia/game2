@@ -8,113 +8,57 @@
   :root { --ink: #111111; --line: #333333; --sub: #8d8d8d; --paper: #F5F5F5; --point: #C3BDFF; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; background: var(--ink); }
-  body { font-family: 'Pretendard', sans-serif; color: var(--paper); word-break: keep-all; overflow: hidden; position: relative; }
+  body { font-family: 'Pretendard', sans-serif; color: var(--paper); word-break: keep-all; overflow: hidden; }
 
-  .grid { position: absolute; inset: 0; background-image:
-      linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 90px 90px; opacity: .35; mask-image: linear-gradient(180deg, #000 0%, transparent 46%); }
-
-  .wrap { position: relative; height: 100%; padding: 80px 84px 72px; display: flex; flex-direction: column; }
-  .top { display: flex; justify-content: space-between; align-items: center; font-size: 26px; font-weight: 600; letter-spacing: .02em; color: var(--sub); }
-  .top b { color: var(--point); font-weight: 700; }
-  .chip { border: 2px solid var(--line); border-radius: 999px; padding: 10px 22px; }
-
-  h1 { margin-top: 64px; font-size: 216px; line-height: .95; font-weight: 900; letter-spacing: -.055em; }
+  .wrap { height: 100%; padding: 100px 90px 84px; display: flex; flex-direction: column; }
+  .kicker { font-size: 30px; font-weight: 700; color: var(--sub); letter-spacing: .01em; }
+  h1 { margin-top: 30px; font-size: 200px; line-height: .95; font-weight: 900; letter-spacing: -.055em; }
   h1 em { font-style: normal; color: var(--point); }
-  .slogan { margin-top: 34px; font-size: 50px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
-  .slogan span { color: var(--sub); font-weight: 500; }
+  .slogan { margin-top: 34px; font-size: 50px; font-weight: 750; letter-spacing: -.025em; }
 
-  /* 히어로: 6 vs 5 */
-  .hero { margin-top: 72px; display: flex; align-items: center; gap: 34px; }
-  .card { width: 236px; height: 284px; border-radius: 34px; display: grid; place-items: center; font-size: 180px; font-weight: 800; letter-spacing: -.04em; position: relative; }
-  .card.big { background: var(--line); color: var(--sub); transform: rotate(-6deg); }
-  .card.small { background: var(--point); color: var(--ink); transform: rotate(5deg); box-shadow: 0 0 0 10px rgba(195,189,255,.16), 0 30px 80px rgba(195,189,255,.28); }
-  .card .tag { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--point); border: 3px solid var(--point);
-    font-size: 30px; font-weight: 800; padding: 6px 20px; border-radius: 999px; white-space: nowrap; letter-spacing: 0; }
-  .vs { font-size: 40px; font-weight: 800; color: var(--sub); }
-  .hero-copy { flex: 1; padding-left: 10px; }
-  .hero-copy .pts { font-size: 120px; font-weight: 900; color: var(--point); letter-spacing: -.04em; line-height: 1; }
-  .hero-copy p { margin-top: 18px; font-size: 34px; line-height: 1.45; font-weight: 600; }
-  .hero-copy p span { color: var(--sub); font-weight: 500; }
+  .how { margin-top: 110px; font-size: 32px; font-weight: 700; color: var(--sub); }
+  .how b { color: var(--paper); }
+  .rules { margin-top: 26px; display: grid; gap: 16px; }
+  .rule { display: flex; align-items: center; justify-content: space-between; gap: 24px; border: 2px solid var(--line); border-radius: 28px; padding: 26px 38px; }
+  .rule.hot { border-color: var(--point); }
+  .rule h3 { font-size: 30px; font-weight: 700; color: var(--sub); }
+  .rule.hot h3 { color: var(--point); }
+  .rule p { margin-top: 6px; font-size: 38px; font-weight: 800; letter-spacing: -.025em; line-height: 1.2; }
+  .ex { display: flex; align-items: center; gap: 10px; flex: none; }
+  .n { width: 74px; height: 88px; border-radius: 18px; display: grid; place-items: center; font-size: 50px; font-weight: 850; background: var(--line); color: var(--sub); }
+  .n.w { background: var(--point); color: var(--ink); }
+  .vs { font-size: 24px; font-weight: 700; color: var(--sub); margin: 0 2px; }
+  .pt { width: 104px; text-align: right; font-size: 40px; font-weight: 900; color: var(--point); }
+  .pt.zero { color: var(--sub); }
 
-  /* 1이 6을 잡는다 */
-  .catch { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 48px; display: flex; gap: 46px; align-items: center; }
-  .catch svg { flex: none; }
-  .catch h2 { font-size: 64px; font-weight: 850; line-height: 1.18; letter-spacing: -.035em; }
-  .catch h2 em { font-style: normal; color: var(--point); }
-  .catch p { margin-top: 20px; font-size: 31px; color: var(--sub); line-height: 1.5; font-weight: 500; }
+  .set { margin-top: 24px; display: flex; gap: 14px; }
+  .set span { flex: 1; text-align: center; border-radius: 999px; background: var(--line); padding: 18px 0; font-size: 29px; font-weight: 700; }
 
-  .lines { margin-top: auto; padding-top: 28px; display: grid; gap: 12px; }
-  .lines div { display: flex; align-items: baseline; gap: 22px; font-size: 38px; font-weight: 700; letter-spacing: -.02em; }
-  .lines i { font-style: normal; font-size: 26px; font-weight: 800; color: var(--point); width: 52px; flex: none; }
-  .foot { margin-top: 48px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--line); padding-top: 34px; font-size: 27px; color: var(--sub); font-weight: 600; }
-  .foot b { color: var(--paper); }
-  .dots { display: flex; gap: 12px; }
-  .dots span { width: 46px; height: 46px; border-radius: 12px; border: 2px solid var(--line); display: grid; place-items: center; font-size: 22px; font-weight: 800; color: var(--sub); }
-  .dots span.on { background: var(--point); color: var(--ink); border-color: var(--point); }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--line); padding-top: 34px; }
+  .foot strong { font-size: 40px; font-weight: 850; letter-spacing: -.02em; }
+  .foot span { font-size: 28px; color: var(--sub); font-weight: 600; }
 </style>
 </head>
 <body>
-<div class="grid"></div>
 <div class="wrap">
-  <div class="top"><span>1 : 1 실시간 숫자 심리전</span><span class="chip"><b>2인</b> · 모바일 웹</span></div>
-
+  <p class="kicker">2인 실시간 숫자 심리전</p>
   <h1>한 <em>끗</em><br>차이</h1>
-  <p class="slogan">딱 1 차이가, 판을 뒤집는다.<br><span>큰 수를 냈다고 안심하지 마세요.</span></p>
+  <p class="slogan">딱 1 차이가, 판을 뒤집는다.</p>
 
-  <div class="hero">
-    <div class="card big">6</div>
-    <div class="vs">vs</div>
-    <div class="card small"><span class="tag">한 끗!</span>5</div>
-    <div class="hero-copy">
-      <div class="pts">+11</div>
-      <p>작은 5가<br>두 수의 합을<br><span>통째로 가져간다</span></p>
-    </div>
+  <p class="how"><b>1~6 중 하나를 몰래 내고,</b> 동시에 공개!</p>
+  <div class="rules">
+    <div class="rule"><div><h3>같은 숫자</h3><p>둘 다 0점</p></div>
+      <div class="ex"><span class="n">4</span><span class="vs">vs</span><span class="n">4</span><span class="pt zero">0</span></div></div>
+    <div class="rule"><div><h3>2 이상 차이</h3><p>큰 숫자가<br>자기 숫자만큼</p></div>
+      <div class="ex"><span class="n w">6</span><span class="vs">vs</span><span class="n">3</span><span class="pt">+6</span></div></div>
+    <div class="rule hot"><div><h3>딱 1 차이 = 한 끗 차이</h3><p>작은 숫자가<br>두 수의 합을!</p></div>
+      <div class="ex"><span class="n">6</span><span class="vs">vs</span><span class="n w">5</span><span class="pt">+11</span></div></div>
+    <div class="rule hot"><div><h3>1과 6도 한 끗 차이</h3><p>가장 작은 1이<br>가장 큰 6을 잡는다</p></div>
+      <div class="ex"><span class="n">6</span><span class="vs">vs</span><span class="n w">1</span><span class="pt">+7</span></div></div>
   </div>
+  <div class="set"><span>숫자는 세트당 한 번씩</span><span>5라운드 × 2세트</span><span>남은 1개는 비밀</span></div>
 
-  <div class="catch">
-    <svg width="300" height="300" viewBox="0 0 300 300" aria-label="1부터 6까지 둥글게 놓인 숫자. 1과 6 사이가 강조됨">
-      <defs>
-        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d8d8d"/></marker>
-        <marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C3BDFF"/></marker>
-      </defs>
-      <g id="ring"></g>
-    </svg>
-    <div>
-      <h2>가장 작은 <em>1</em>이<br>가장 큰 <em>6</em>을 잡는다</h2>
-      <p>1과 6도 한 끗 차이.<br>1 vs 6이면 1이 7점.<br>모든 숫자에 천적이 있다.</p>
-    </div>
-  </div>
-
-  <div class="lines">
-    <div><i>01</i>숫자는 1~6, 세트마다 한 번씩만</div>
-    <div><i>02</i>하나는 끝까지 숨긴다</div>
-    <div><i>03</i>읽으면 이기고, 읽히면 진다</div>
-  </div>
-
-  <div class="foot">
-    <span>폰 두 대 · QR로 바로 입장 · <b>설치 없음</b></span>
-    <div class="dots"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="on">6</span></div>
-  </div>
+  <div class="foot"><strong>읽으면 이기고, 읽히면 진다.</strong><span>폰 두 대 · QR로 입장</span></div>
 </div>
-<script>
-  // 1~6을 원 위에 놓고, 한 끗 관계(작은 수 → 큰 수)를 화살표로 잇는다. 1→6만 포인트 색.
-  const g = document.getElementById('ring'), C = 150, R = 112, NS = 'http://www.w3.org/2000/svg';
-  const pos = (n) => { const a = (-90 + (n - 1) * 60) * Math.PI / 180; return [C + R * Math.cos(a), C + R * Math.sin(a)]; };
-  const el = (t, at) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); g.appendChild(e); return e; };
-  const edge = (a, b, hot) => {
-    const [x1, y1] = pos(a), [x2, y2] = pos(b); const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), r = 36;
-    el('line', { x1: x1 + dx / L * r, y1: y1 + dy / L * r, x2: x2 - dx / L * (r + 4), y2: y2 - dy / L * (r + 4),
-      stroke: hot ? '#C3BDFF' : '#8d8d8d', 'stroke-width': hot ? 6 : 3, 'marker-end': `url(#${hot ? 'ahp' : 'ah'})`, opacity: hot ? 1 : .6 });
-  };
-  for (let n = 1; n < 6; n++) edge(n, n + 1, false);
-  edge(1, 6, true);
-  for (let n = 1; n <= 6; n++) {
-    const [x, y] = pos(n), hot = n === 1 || n === 6;
-    el('circle', { cx: x, cy: y, r: 32, fill: n === 1 ? '#C3BDFF' : '#333333', stroke: hot ? '#C3BDFF' : 'none', 'stroke-width': 3 });
-    const t = el('text', { x, y: y + 12, 'text-anchor': 'middle', 'font-size': 34, 'font-weight': 800, fill: n === 1 ? '#111111' : '#F5F5F5', 'font-family': 'Pretendard' });
-    t.textContent = n;
-  }
-</script>
 </body>
 </html>

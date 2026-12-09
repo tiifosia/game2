@@ -11,366 +11,213 @@
   html, body { background: var(--ink); }
   body { font-family: 'Pretendard', sans-serif; color: var(--paper); word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-  .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; padding: 96px 120px 110px; display: flex; flex-direction: column; break-after: page; background: var(--ink); }
+  .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; padding: 110px 130px 120px; display: flex; flex-direction: column; break-after: page; background: var(--ink); }
   .slide:last-child { break-after: auto; }
-  .foot { position: absolute; left: 120px; right: 120px; bottom: 44px; display: flex; justify-content: space-between; font-size: 22px; color: var(--sub); font-weight: 600; }
-  .foot b { color: var(--paper); font-weight: 700; }
+  .pg { position: absolute; right: 130px; bottom: 50px; font-size: 22px; color: var(--sub); font-weight: 600; }
 
-  .kicker { font-size: 28px; font-weight: 800; color: var(--point); letter-spacing: .04em; }
-  h2 { margin-top: 14px; font-size: 68px; font-weight: 850; letter-spacing: -.035em; line-height: 1.15; }
+  .kicker { font-size: 28px; font-weight: 800; color: var(--point); letter-spacing: .03em; }
+  h2 { margin-top: 16px; font-size: 76px; font-weight: 850; letter-spacing: -.035em; line-height: 1.15; }
   h2 em, .em { font-style: normal; color: var(--point); }
-  .lead { margin-top: 20px; font-size: 32px; color: var(--sub); font-weight: 500; line-height: 1.5; }
-  .body { margin-top: 56px; flex: 1; min-height: 0; }
+  .body { margin-top: 70px; flex: 1; min-height: 0; }
+  .sub { color: var(--sub); }
 
-  .cols { display: grid; gap: 32px; height: 100%; }
-  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
-  .card { border: 2px solid var(--line); border-radius: 28px; padding: 40px 40px; display: flex; flex-direction: column; }
-  .card.fill { background: var(--line); border-color: var(--line); }
+  .cols { display: grid; gap: 36px; }
+  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); }
+  .card { border: 2px solid var(--line); border-radius: 30px; padding: 60px 56px; }
   .card.hot { border-color: var(--point); }
-  .card .num { font-size: 26px; font-weight: 800; color: var(--point); }
-  .card h3 { margin-top: 14px; font-size: 44px; font-weight: 800; letter-spacing: -.025em; line-height: 1.25; }
-  .card p { margin-top: 18px; font-size: 30px; line-height: 1.6; color: var(--sub); font-weight: 500; }
-  .card p b { color: var(--paper); font-weight: 700; }
-  .tight p { font-size: 25px !important; line-height: 1.5 !important; }
-  .tag { display: inline-block; font-size: 22px; font-weight: 800; padding: 6px 16px; border-radius: 999px; background: var(--point); color: var(--ink); vertical-align: middle; }
-  .tag.ghost { background: transparent; color: var(--sub); border: 2px solid var(--line); }
+  .card h3 { font-size: 56px; font-weight: 850; letter-spacing: -.03em; line-height: 1.2; }
+  .card p { margin-top: 22px; font-size: 36px; line-height: 1.5; color: var(--sub); font-weight: 600; }
+  .label { font-size: 26px; font-weight: 800; color: var(--sub); }
+  .hot .label { color: var(--point); }
 
-  /* 표지 */
-  .cover { justify-content: center; }
-  .cover .grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 96px 96px; opacity: .3; mask-image: linear-gradient(90deg, transparent 30%, #000 100%); }
-  .cover h1 { font-size: 230px; font-weight: 900; letter-spacing: -.055em; line-height: .95; position: relative; }
+  /* 표지·마무리 */
+  .center { justify-content: center; }
+  .cover h1 { font-size: 250px; font-weight: 900; letter-spacing: -.055em; line-height: .95; }
   .cover h1 em { font-style: normal; color: var(--point); }
-  .cover .sub { margin-top: 44px; font-size: 46px; font-weight: 700; letter-spacing: -.02em; position: relative; }
-  .cover .meta { margin-top: 26px; font-size: 30px; color: var(--sub); font-weight: 600; position: relative; }
-  .cover .cards { position: absolute; right: 150px; top: 270px; display: flex; gap: 28px; }
-  .mini { width: 220px; height: 280px; border-radius: 32px; display: grid; place-items: center; font-size: 170px; font-weight: 850; }
+  .cover .tag { margin-top: 50px; font-size: 48px; font-weight: 750; letter-spacing: -.02em; }
+  .cover .cards { position: absolute; right: 170px; top: 300px; display: flex; gap: 30px; }
+  .mini { width: 230px; height: 290px; border-radius: 34px; display: grid; place-items: center; font-size: 180px; font-weight: 850; }
   .mini.a { background: var(--line); color: var(--sub); transform: rotate(-7deg); }
-  .mini.b { background: var(--point); color: var(--ink); transform: rotate(6deg) translateY(40px); box-shadow: 0 30px 90px rgba(195,189,255,.25); }
+  .mini.b { background: var(--point); color: var(--ink); transform: rotate(6deg) translateY(40px); }
+  .closing .line { font-size: 110px; font-weight: 900; letter-spacing: -.045em; line-height: 1.15; }
+  .closing .line em { font-style: normal; color: var(--point); }
 
-  /* 목차 */
-  .toc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; }
-  .toc div { border-top: 2px solid var(--line); padding-top: 26px; }
-  .toc i { font-style: normal; font-size: 26px; font-weight: 800; color: var(--point); }
-  .toc b { display: block; margin-top: 10px; font-size: 44px; font-weight: 800; letter-spacing: -.02em; }
-  .toc span { display: block; margin-top: 10px; font-size: 26px; color: var(--sub); }
-
-  /* 규칙 카드의 예시 */
-  .ex { margin-top: auto; padding-top: 26px; display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; }
-  .ex .n { width: 72px; height: 88px; border-radius: 16px; display: grid; place-items: center; font-size: 46px; font-weight: 850; background: var(--line); color: var(--sub); }
-  .ex .n.w { background: var(--point); color: var(--ink); }
-  .ex .r { margin-left: 8px; color: var(--point); font-weight: 800; }
-  .strip { margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .strip div { border: 2px solid var(--line); border-radius: 20px; padding: 22px 26px; font-size: 27px; font-weight: 700; line-height: 1.4; }
-  .strip div span { display: block; font-size: 22px; color: var(--sub); font-weight: 600; margin-bottom: 4px; }
-
-  /* 흐름 */
-  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
-  .flow > div { padding: 0 34px 0 0; position: relative; }
-  .flow .step { width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; font-weight: 850; background: var(--line); color: var(--paper); position: relative; z-index: 1; }
-  .flow > div:nth-child(3) .step { background: var(--point); color: var(--ink); }
-  .flow > div::before { content: ''; position: absolute; top: 51px; left: 104px; right: 0; border-top: 3px dashed var(--line); }
-  .flow > div:last-child::before { display: none; }
-  .flow h3 { margin-top: 34px; font-size: 46px; font-weight: 800; letter-spacing: -.02em; }
-  .flow p { margin-top: 16px; font-size: 30px; line-height: 1.55; color: var(--sub); }
-  .note { margin-top: auto; border-left: 6px solid var(--point); padding: 8px 0 8px 28px; font-size: 28px; line-height: 1.5; font-weight: 600; }
-  .note span { color: var(--sub); font-weight: 500; }
+  /* 규칙 예시 */
+  .ex { margin-top: 44px; display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 700; color: var(--sub); }
+  .n { width: 84px; height: 100px; border-radius: 18px; display: grid; place-items: center; font-size: 54px; font-weight: 850; background: var(--line); color: var(--sub); }
+  .n.w { background: var(--point); color: var(--ink); }
+  .ex .r { margin-left: auto; font-size: 46px; font-weight: 900; color: var(--point); }
+  .ex .r.zero { color: var(--sub); }
 
   /* 피드백 */
-  .card .quote { font-size: 64px; font-weight: 850; letter-spacing: -.03em; line-height: 1.25; }
-  .card .quote::before { content: '“'; color: var(--point); display: block; font-size: 110px; line-height: .6; height: 54px; }
-  .arrow { font-size: 26px; font-weight: 800; color: var(--point); margin-top: auto; padding-top: 30px; }
+  .card .quote { font-size: 80px; font-weight: 850; letter-spacing: -.03em; line-height: 1.25; }
+  .card .quote::before { content: '“'; display: block; color: var(--point); font-size: 120px; line-height: .6; height: 60px; }
 
-  /* 큰 숫자 */
-  .big { font-size: 96px; font-weight: 900; letter-spacing: -.04em; color: var(--point); line-height: 1; }
-  .big small { font-size: 34px; color: var(--sub); font-weight: 700; letter-spacing: 0; margin-left: 6px; }
-  .check { margin-top: 32px; display: grid; gap: 14px; }
-  .check div { display: flex; gap: 18px; align-items: baseline; font-size: 32px; font-weight: 700; }
-  .check i { font-style: normal; color: var(--point); font-weight: 900; }
+  /* 큰 수치 */
+  .big { font-size: 150px; font-weight: 900; letter-spacing: -.045em; line-height: 1; color: var(--point); }
+  .big small { font-size: 56px; margin-left: 6px; }
 
-  /* 막대 차트 */
+  /* 차트 */
   .chart { display: flex; flex-direction: column; height: 100%; }
-  .chart .legend { display: flex; gap: 28px; font-size: 24px; color: var(--sub); font-weight: 600; }
-  .chart .legend span::before { content: ''; display: inline-block; width: 20px; height: 20px; border-radius: 4px; margin-right: 10px; vertical-align: -3px; background: var(--c); }
-  .plot { position: relative; flex: 1; margin-top: 28px; border-bottom: 2px solid var(--sub); display: flex; align-items: flex-end; gap: 30px; padding: 0 10px; }
-  .gl { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); font-size: 20px; color: var(--sub); }
+  .legend { display: flex; gap: 30px; font-size: 26px; color: var(--sub); font-weight: 700; }
+  .legend span::before { content: ''; display: inline-block; width: 22px; height: 22px; border-radius: 4px; margin-right: 10px; vertical-align: -3px; background: var(--c); }
+  .plot { position: relative; flex: 1; margin: 34px 0 0 64px; border-bottom: 2px solid var(--sub); display: flex; align-items: flex-end; gap: 34px; padding: 0 10px; }
+  .gl { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); font-size: 22px; color: var(--sub); }
   .gl span { position: absolute; right: 100%; margin-right: 14px; transform: translateY(-50%); }
-  .grp { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px; position: relative; }
-  .bar { flex: 1; max-width: 96px; border-radius: 4px 4px 0 0; position: relative; background: var(--c); }
-  .bar b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 8px; font-size: 26px; font-weight: 800; color: var(--paper); white-space: nowrap; }
-  .xl { display: flex; gap: 30px; padding: 14px 10px 0; }
-  .xl div { flex: 1; text-align: center; font-size: 30px; font-weight: 800; }
+  .grp { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+  .bar { flex: 1; max-width: 100px; border-radius: 4px 4px 0 0; position: relative; background: var(--c); }
+  .bar b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 8px; font-size: 28px; font-weight: 800; white-space: nowrap; }
+  .xl { display: flex; gap: 34px; padding: 14px 10px 0; margin-left: 64px; }
+  .xl div { flex: 1; text-align: center; font-size: 32px; font-weight: 800; }
 
-  /* 전후 비교 표 */
-  .kpi { display: grid; gap: 0; }
-  .kpi > div { display: grid; grid-template-columns: 1fr 150px 50px 150px; align-items: center; padding: 20px 0; border-bottom: 2px solid var(--line); }
-  .kpi > div:first-child { padding-top: 0; font-size: 22px; color: var(--sub); font-weight: 700; }
-  .kpi .k { font-size: 27px; font-weight: 700; line-height: 1.3; }
-  .kpi .k span { display: block; font-size: 20px; color: var(--sub); font-weight: 500; margin-top: 4px; }
-  .kpi .b { text-align: right; font-size: 36px; font-weight: 700; color: var(--sub); }
-  .kpi .to { text-align: center; color: var(--sub); font-size: 26px; }
-  .kpi .a { text-align: right; font-size: 40px; font-weight: 900; color: var(--point); }
-
-  /* 대안 표 */
-  .tbl { width: 100%; border-collapse: collapse; }
-  .tbl th { text-align: left; font-size: 22px; color: var(--sub); font-weight: 700; padding: 0 20px 18px 0; border-bottom: 2px solid var(--line); }
-  .tbl td { padding: 24px 20px 24px 0; border-bottom: 2px solid var(--line); font-size: 27px; line-height: 1.45; vertical-align: top; }
-  .tbl td:first-child { font-weight: 800; font-size: 30px; width: 380px; }
-  .tbl td:first-child span { display: block; font-size: 21px; color: var(--sub); font-weight: 500; margin-top: 4px; }
-  .tbl td.r { width: 260px; }
-  .tbl .dim { color: var(--sub); }
-
-  .closing { justify-content: center; }
-  .closing .line { font-size: 96px; font-weight: 900; letter-spacing: -.045em; line-height: 1.15; }
-  .closing .line em { font-style: normal; color: var(--point); }
+  .kpi > div { display: grid; grid-template-columns: 1fr 140px 50px 150px; align-items: center; padding: 34px 0; border-bottom: 2px solid var(--line); }
+  .kpi > div:first-child { padding-top: 0; }
+  .kpi .k { font-size: 32px; font-weight: 750; }
+  .kpi .b { text-align: right; font-size: 38px; font-weight: 700; color: var(--sub); }
+  .kpi .to { text-align: center; color: var(--sub); font-size: 28px; }
+  .kpi .a { text-align: right; font-size: 50px; font-weight: 900; color: var(--point); }
 </style>
 </head>
 <body>
 
-<!-- 1. 표지 -->
-<section class="slide cover">
-  <div class="grid"></div>
+<!-- 1 표지 -->
+<section class="slide center cover">
   <div class="cards"><div class="mini a">6</div><div class="mini b">1</div></div>
-  <div class="kicker" style="position:relative">기능성 게임 · 최종 발표</div>
-  <h1 style="margin-top:30px">한 <em>끗</em><br>차이</h1>
-  <p class="sub">딱 1 차이가 판을 뒤집는 2인 숫자 심리전</p>
-  <p class="meta">플레이테스트 피드백과 규칙 수정</p>
+  <div class="kicker">기능성 게임 최종 발표</div>
+  <h1 style="margin-top:34px">한 <em>끗</em><br>차이</h1>
+  <p class="tag">딱 1 차이가 판을 뒤집는 2인 숫자 심리전</p>
 </section>
 
-<!-- 2. 목차 -->
+<!-- 2 기획 의도 -->
 <section class="slide">
-  <div class="kicker">CONTENTS</div>
-  <h2>오늘 이야기할 것</h2>
-  <div class="body toc">
-    <div><i>01</i><b>기획 의도</b><span>임팩트 게임으로서의 목표</span></div>
-    <div><i>02</i><b>게임 소개</b><span>규칙과 플레이 흐름</span></div>
-    <div><i>03</i><b>플레이테스트 피드백</b><span>"숫자 가위바위보 같다"</span></div>
-    <div><i>04</i><b>데이터로 검증</b><span>느낌이 맞는지 직접 계산</span></div>
-    <div><i>05</i><b>원형 규칙 추가</b><span>1과 6도 한 끗 차이</span></div>
-    <div><i>06</i><b>기대 효과</b><span>그리고 다음 단계</span></div>
+  <div class="kicker">기획 의도</div>
+  <h2>상대의 마음을 <em>읽어야</em> 이기는 게임</h2>
+  <div class="body cols c3" style="align-content:center">
+    <div class="card"><h3>관점 취하기</h3><p>"내가 저 사람이라면<br>뭘 낼까?"</p></div>
+    <div class="card"><h3>위험 판단</h3><p>큰 수의 유혹 vs<br>한 끗의 함정</p></div>
+    <div class="card"><h3>기억과 수 감각</h3><p>상대가 쓴 숫자 기억,<br>합과 차 바로 계산</p></div>
   </div>
-  <div class="foot"><b>한 끗 차이</b><span>02</span></div>
+  <span class="pg">2</span>
 </section>
 
-<!-- 3. 기획 의도 -->
+<!-- 3 규칙 -->
 <section class="slide">
-  <div class="kicker">01 기획 의도</div>
-  <h2>폰은 <em>패</em>일 뿐, 승부는 <em>마주 앉은 사람</em>에게서</h2>
-  <p class="lead">같은 공간에 있어도 각자 화면만 보는 게임 대신, 상대의 표정과 습관을 읽어야 이기는 게임을 만들고 싶었습니다.</p>
-  <div class="body cols c3">
-    <div class="card"><span class="num">목표 1</span><h3>관점 취하기</h3><p>매 라운드 <b>"내가 저 사람이라면 뭘 낼까?"</b>를 생각해야 합니다. 상대의 입장에서 생각하는 연습이 곧 공략법입니다.</p></div>
-    <div class="card"><span class="num">목표 2</span><h3>위험과 보상 판단</h3><p>큰 숫자는 점수가 크지만 <b>딱 1 작은 수에 잡히면 통째로 뺏깁니다.</b> 욕심과 안전 사이에서 결정하는 연습입니다.</p></div>
-    <div class="card"><span class="num">목표 3</span><h3>기억과 수 감각</h3><p>상대가 이번 세트에 <b>어떤 숫자를 이미 썼는지 기억</b>하고, 차이와 합을 바로 계산해야 합니다.</p></div>
+  <div class="kicker">게임 규칙</div>
+  <h2>1~6 중 하나를 몰래 내고, 동시에 공개</h2>
+  <div class="body cols c3" style="align-content:start">
+    <div class="card"><span class="label">같은 숫자</span><h3 style="margin-top:12px">둘 다 0점</h3>
+      <div class="ex"><span class="n">4</span>vs<span class="n">4</span><span class="r zero">0</span></div></div>
+    <div class="card"><span class="label">2 이상 차이</span><h3 style="margin-top:12px">큰 숫자가<br>자기 숫자만큼</h3>
+      <div class="ex"><span class="n w">6</span>vs<span class="n">3</span><span class="r">+6</span></div></div>
+    <div class="card hot"><span class="label">딱 1 차이 = 한 끗</span><h3 style="margin-top:12px">작은 숫자가<br>두 수의 합</h3>
+      <div class="ex"><span class="n">6</span>vs<span class="n w">5</span><span class="r">+11</span></div></div>
   </div>
-  <p class="note" style="margin-top:36px">임팩트 메시지: 작은 차이가 결과를 바꾼다. <span>가장 작은 1도 가장 큰 6을 이길 수 있다.</span></p>
-  <div class="foot"><b>한 끗 차이</b><span>03</span></div>
+  <p style="font-size:34px;font-weight:700" class="sub">숫자는 세트당 한 번씩 · 5라운드 × 2세트 · <span style="color:var(--paper)">남은 1개는 끝까지 비밀</span></p>
+  <span class="pg">3</span>
 </section>
 
-<!-- 4. 규칙 -->
+<!-- 4 피드백 -->
 <section class="slide">
-  <div class="kicker">02 게임 소개</div>
-  <h2>1~6 중 하나를 몰래 고르고, 동시에 공개</h2>
-  <div class="body" style="display:flex;flex-direction:column">
-    <div class="cols c3" style="height:auto;flex:1">
-      <div class="card"><span class="tag ghost">같은 숫자</span><h3>둘 다 0점</h3><p>서로 읽었다면 무승부.</p>
-        <div class="ex"><span class="n">4</span>vs<span class="n">4</span><span class="r" style="color:var(--sub)">0 : 0</span></div></div>
-      <div class="card"><span class="tag ghost">2 이상 차이</span><h3>큰 숫자가 자기 숫자만큼</h3><p>평범하게 큰 수가 이깁니다.</p>
-        <div class="ex"><span class="n w">6</span>vs<span class="n">3</span><span class="r">6이 +6</span></div></div>
-      <div class="card hot"><span class="tag">한 끗 차이 · 딱 1 차이</span><h3>작은 숫자가 두 수의 합</h3><p>큰 수를 노린 상대를 <b>바로 아래 수</b>로 잡습니다. <b class="em">NEW 1과 6도 한 끗!</b></p>
-        <div class="ex"><span class="n">6</span>vs<span class="n w">5</span><span class="r">5가 +11</span></div></div>
+  <div class="kicker">플레이테스트 피드백</div>
+  <h2>플레이어들의 반응</h2>
+  <div class="body cols c2" style="align-content:center">
+    <div class="card"><p class="quote" style="color:var(--paper);margin:0">숫자 가위바위보<br>같은 느낌이다</p></div>
+    <div class="card"><p class="quote" style="color:var(--paper);margin:0">밸런스가<br>좋은 것 같다</p></div>
+  </div>
+  <p style="font-size:40px;font-weight:700">→ 정말 그런지, <span class="em">모든 경우를 계산</span>해서 확인했습니다.</p>
+  <span class="pg">4</span>
+</section>
+
+<!-- 5 검증 결과 -->
+<section class="slide">
+  <div class="kicker">데이터로 검증</div>
+  <h2>가위바위보 구조는 맞았지만, <em>1</em>은 버리는 패</h2>
+  <div class="body cols c2" style="align-content:center">
+    <div class="card"><span class="label">518,400판 전수 계산</span><h3 style="margin-top:18px">필승 순서 없음 ✓</h3><p>어떤 순서로 내도 그걸 이기는 순서가 있다.<br>피드백대로, 밸런스는 좋았다.</p></div>
+    <div class="card hot"><span class="label">하지만</span><div class="big" style="margin-top:18px">2<small>%</small></div><p>1이 전체 득점에서 차지하는 비중.<br>1이 이길 수 있는 숫자는 2 하나뿐.</p></div>
+  </div>
+  <span class="pg">5</span>
+</section>
+
+<!-- 6 원형 규칙 -->
+<section class="slide">
+  <div class="kicker">규칙 수정</div>
+  <h2>원형 규칙: <em>1과 6도 한 끗 차이</em></h2>
+  <div class="body cols" style="grid-template-columns: 540px 1fr; gap: 100px; align-items:center; margin-top:30px">
+    <svg id="ring" width="540" height="540" viewBox="0 0 560 560" aria-label="1~6 한 끗 관계도"></svg>
+    <div>
+      <p style="font-size:44px;font-weight:700" class="sub">1 vs 6이면</p>
+      <p style="font-size:110px;font-weight:900;letter-spacing:-.04em;line-height:1.1;margin-top:10px"><span class="em">1</span>이 7점</p>
+      <p style="font-size:34px;font-weight:600;line-height:1.6;margin-top:44px" class="sub">모든 숫자에 천적이 생겨 <span style="color:var(--paper)">진짜 가위바위보</span>가 되고,<br>36가지 대결 중 <span style="color:var(--paper)">1개만 바뀌는 최소 수정</span>입니다.</p>
     </div>
-    <div class="strip">
-      <div><span>한 세트</span>5라운드</div>
-      <div><span>세트마다</span>1~6 중 5개를 한 번씩</div>
-      <div><span>남는 1개는</span>끝까지 비밀</div>
-      <div><span>2세트 합산</span>동점이면 서든데스</div>
-    </div>
   </div>
-  <div class="foot"><b>한 끗 차이</b><span>04</span></div>
+  <span class="pg">6</span>
 </section>
 
-<!-- 5. 플레이 흐름 -->
+<!-- 7 수정 효과 -->
 <section class="slide">
-  <div class="kicker">02 게임 소개</div>
-  <h2>폰 두 대면 바로 시작</h2>
-  <div class="body" style="display:flex;flex-direction:column">
-    <div class="flow" style="margin-top:60px">
-      <div><div class="step">1</div><h3>QR로 입장</h3><p>앱 설치 없이, 같은 와이파이의 폰으로 QR을 찍으면 끝.</p></div>
-      <div><div class="step">2</div><h3>몰래 선택</h3><p>3×2 숫자 타일에서 하나를 고릅니다. 이미 쓴 숫자는 잠깁니다.</p></div>
-      <div><div class="step">3</div><h3>"한! 끗! 차이!"</h3><p>카운트다운과 함께 동시 공개. 한 끗 차이면 더 강한 연출과 진동.</p></div>
-      <div><div class="step">4</div><h3>숨긴 숫자 공개</h3><p>세트가 끝나면 서로 숨긴 숫자가 드러나고, 2세트 합산으로 승부.</p></div>
-    </div>
-    <p class="note">공정한 심리전 <span>— 두 사람이 모두 내기 전에는 서버가 상대의 숫자를 절대 보내지 않습니다. 화면을 훔쳐봐도, 통신을 뜯어봐도 알 수 없습니다.</span></p>
-  </div>
-  <div class="foot"><b>한 끗 차이</b><span>05</span></div>
-</section>
-
-<!-- 6. 피드백 -->
-<section class="slide">
-  <div class="kicker">03 플레이테스트 피드백</div>
-  <h2>플레이어들이 남긴 말</h2>
-  <div class="body cols c2">
-    <div class="card"><p class="quote" style="color:var(--paper)">숫자 가위바위보<br>같은 느낌이다</p>
-      <p>숫자마다 <b>이기는 상대와 지는 상대가 있는 '상성' 구조</b>가 한 판 만에 전달되었습니다. 강점으로 받아들였습니다.</p>
-      <p class="arrow">→ 이 느낌을 더 살릴 수 있을까?</p></div>
-    <div class="card"><p class="quote" style="color:var(--paper)">밸런스가<br>좋은 것 같다</p>
-      <p>특정 숫자만 내면 이기는 <b>'정답'이 없다고 체감</b>했습니다. 큰 틀은 유지하기로 했습니다.</p>
-      <p class="arrow">→ 정말 그런지, 숨은 약점은 없는지?</p></div>
-  </div>
-  <div class="foot"><b>한 끗 차이</b><span>06</span></div>
-</section>
-
-<!-- 7. 검증 방법 -->
-<section class="slide">
-  <div class="kicker">04 데이터로 검증</div>
-  <h2>'느낌'을 <em>계산</em>으로 확인했습니다</h2>
-  <p class="lead">모든 경우를 끝까지 계산했습니다. 두 사람이 모두 최선을 다해 서로를 읽는 상황(게임이론의 균형)까지 포함했습니다.</p>
-  <div class="body cols c3">
-    <div class="card"><div class="big">36<small>가지</small></div><h3>모든 맞대결</h3><p>1~6끼리 만나는 모든 조합의 승패와 점수를 점검. <b>모순 없음</b>, 다른 숫자를 항상 이기는 숫자 <b>없음</b>.</p></div>
-    <div class="card"><div class="big">518,400<small>판</small></div><h3>모든 세트 순서</h3><p>한 사람이 낼 수 있는 순서 720가지끼리 전부 대결. <b>절대 안 지는 순서 없음</b>, 모든 순서에 <b>천적 순서가 존재</b>.</p></div>
-    <div class="card"><div class="big">887<small>가지 상황</small></div><h3>최선의 플레이</h3><p>세트 중 나올 수 있는 모든 상황에서 최적 전략을 계산. 숫자별 쓰임과 득점, 심리전의 크기를 측정.</p></div>
-  </div>
-  <p class="note" style="margin-top:36px">결론 <span>"숫자 가위바위보" 피드백은 수학적으로도 맞았습니다. 필승법이 없고, 상대를 읽어야만 이깁니다.</span></p>
-  <div class="foot"><b>한 끗 차이</b><span>07</span></div>
-</section>
-
-<!-- 8. 발견한 문제 -->
-<section class="slide">
-  <div class="kicker">04 데이터로 검증</div>
-  <h2>하지만 <em>1</em>은 '버리는 패'였습니다</h2>
-  <div class="body cols" style="grid-template-columns: 1.25fr 1fr; gap: 72px">
+  <div class="kicker">수정 효과</div>
+  <h2>숫자들이 더 <em>고르게</em> 싸웁니다</h2>
+  <div class="body cols c2" style="gap:110px; margin-top:60px">
     <div class="chart">
-      <div class="legend"><span style="--c:var(--point)">1라운드에 그 숫자를 내는 비율 (최선의 플레이, 현재 규칙)</span></div>
-      <div class="plot" id="openChart"></div>
+      <div class="legend"><span style="--c:var(--sub)">현재</span><span style="--c:var(--point)">원형 규칙</span><span style="--c:transparent;margin-left:auto">숫자별 득점 비중</span></div>
+      <div class="plot" id="contrib"></div>
       <div class="xl"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:34px;justify-content:center">
-      <div><div class="big">2<small>%</small></div><p class="lead" style="margin-top:10px">1이 전체 득점에서 차지하는 비중.<br>1은 2만 이길 수 있어 <b style="color:var(--paper)">점수를 거의 못 냅니다.</b></p></div>
-      <div><div class="big">1<small>개</small></div><p class="lead" style="margin-top:10px">6을 잡을 수 있는 숫자는 5 하나뿐.<br><b style="color:var(--paper)">6은 너무 안전한 큰 수</b>였습니다.</p></div>
-      <p class="lead" style="margin-top:0">그 결과 첫 수가 <b style="color:var(--paper)">'1 아니면 3'</b>으로 굳고,<br>4와 6은 첫 수로 거의 쓰이지 않습니다.</p>
+    <div class="kpi" style="align-self:center">
+      <div><span class="k">숫자 밸런스 (6점 만점)</span><span class="b">4.52</span><span class="to">→</span><span class="a">5.27</span></div>
+      <div><span class="k">1의 득점 비중</span><span class="b">2%</span><span class="to">→</span><span class="a">11%</span></div>
+      <div><span class="k">첫 수 선택지</span><span class="b">3.6개</span><span class="to">→</span><span class="a">4.0개</span></div>
     </div>
   </div>
-  <div class="foot"><b>한 끗 차이</b><span>08</span></div>
+  <span class="pg">7</span>
 </section>
 
-<!-- 9. 원형 규칙 -->
-<section class="slide">
-  <div class="kicker">05 규칙 수정</div>
-  <h2>원형 규칙: <em>1과 6도 한 끗 차이</em></h2>
-  <div class="body cols tight" style="grid-template-columns: 520px 1fr; gap: 72px; align-items:center; margin-top:40px">
-    <svg id="ring" width="520" height="520" viewBox="0 0 560 560" aria-label="1부터 6까지 원으로 놓은 한 끗 관계도"></svg>
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <div class="card hot" style="padding:24px 34px"><h3 style="margin:0;font-size:38px">1 vs 6 → <span class="em">1이 7점</span> <span style="color:var(--sub);font-weight:600;font-size:28px">(이전: 6이 6점)</span></h3>
-        <p style="margin-top:10px">한 끗 차이 규칙 그대로, 작은 숫자가 두 수의 합을 가져갑니다.</p></div>
-      <div class="card" style="padding:20px 34px"><span class="num">왜 1</span><p style="margin-top:6px"><b>가위바위보 피드백을 더 살립니다.</b> 1은 2와 6을, 6은 5와 1을 천적으로 갖게 되어 모든 숫자가 잡고 잡히는 관계가 됩니다.</p></div>
-      <div class="card" style="padding:20px 34px"><span class="num">왜 2</span><p style="margin-top:6px"><b>'밸런스 좋다' 피드백을 존중합니다.</b> 36가지 맞대결 중 바뀌는 건 1 vs 6 하나뿐인 최소 수정입니다.</p></div>
-      <div class="card" style="padding:20px 34px"><span class="num">왜 3</span><p style="margin-top:6px"><b>설명이 한 줄입니다.</b> 단, "시계처럼 돈다"고 설명하면 6이 1을 잡는다고 거꾸로 이해되기 쉬워 <b>"1이 6을 잡는다"</b>로 명시합니다.</p></div>
-    </div>
-  </div>
-  <div class="foot"><b>한 끗 차이</b><span>09</span></div>
-</section>
-
-<!-- 10. 수정 효과 -->
-<section class="slide">
-  <div class="kicker">05 규칙 수정</div>
-  <h2>수정 후, 숫자들이 <em>고르게</em> 싸웁니다</h2>
-  <div class="body cols" style="grid-template-columns: 1fr 1fr; gap: 80px">
-    <div class="chart">
-      <div class="legend"><span style="--c:var(--sub)">현재 규칙</span><span style="--c:var(--point)">원형 규칙</span><span style="--c:transparent;margin-left:auto">숫자별 득점 비중 (최선의 플레이)</span></div>
-      <div class="plot" id="contribChart" style="margin-left:56px"></div>
-      <div class="xl" style="margin-left:56px"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>
-    </div>
-    <div class="kpi">
-      <div><span>지표</span><span style="text-align:right">현재</span><span></span><span style="text-align:right">원형</span></div>
-      <div><span class="k">숫자 밸런스<span>득점이 6개 숫자에 고르게 나뉜 정도 (6이 만점)</span></span><span class="b">4.52</span><span class="to">→</span><span class="a">5.27</span></div>
-      <div><span class="k">1의 평균 득실<span>상대가 아무거나 낼 때 한 번 낼 때마다</span></span><span class="b">−2.50</span><span class="to">→</span><span class="a">−0.33</span></div>
-      <div><span class="k">첫 수 고민 폭<span>1라운드에 실제로 고려되는 선택지 수</span></span><span class="b">3.6개</span><span class="to">→</span><span class="a">4.0개</span></div>
-      <div><span class="k">답이 정해진 마지막 라운드<span>5라운드에 고민할 필요가 없는 비율</span></span><span class="b">75%</span><span class="to">→</span><span class="a">63%</span></div>
-      <div><span class="k">심리전 강도<span>상대 수를 정확히 읽었을 때의 이득 ÷ 라운드 평균 점수</span></span><span class="b">1.29</span><span class="to">→</span><span class="a">1.37</span></div>
-    </div>
-  </div>
-  <div class="foot"><b>한 끗 차이</b><span>10</span></div>
-</section>
-
-<!-- 11. 검토한 대안 -->
-<section class="slide">
-  <div class="kicker">05 규칙 수정</div>
-  <h2>함께 검토했지만 <em>채택하지 않은</em> 안</h2>
-  <div class="body">
-    <table class="tbl">
-      <tr><th>후보</th><th>계산 결과</th><th>결정</th></tr>
-      <tr><td>숨긴 숫자 보너스<span>세트 끝에 숨긴 숫자만큼 점수</span></td><td>무작위로 낼 때는 균형이 좋아 보였지만, 서로 잘 둘 때는 <b>심리전 강도가 1.29 → 1.19로 오히려 감소</b></td><td class="r"><span class="tag ghost">미채택</span></td></tr>
-      <tr><td>승부수 토큰<span>세트당 1번, 몰래 걸면 그 라운드 2배</span></td><td>심리전 강도 <b>1.75</b>로 가장 크게 상승. 다만 규칙과 화면이 늘어나 배우기 어려워짐</td><td class="r"><span class="tag">다음 버전 후보</span></td></tr>
-      <tr><td>4라운드제<span>세트마다 2개를 숨김</span></td><td>마지막 라운드의 '정해진 답'은 40%로 줄지만, 게임의 기본 구조와 템포가 바뀜</td><td class="r"><span class="tag ghost">미채택</span></td></tr>
-      <tr><td>2가 너무 약하다?<span>2는 3만 이길 수 있음</span></td><td>점수는 적지만 원형 규칙에서 <b>첫 수로 가장 많이 쓰이고(35%)</b>, <b>숨겼을 때 승률이 가장 높음(53.9%)</b>. 버리는 패가 아니라 '숨기는 패'</td><td class="r"><span class="tag ghost">유지</span></td></tr>
-    </table>
-  </div>
-  <div class="foot"><b>한 끗 차이</b><span>11</span></div>
-</section>
-
-<!-- 12. 기대 효과 -->
-<section class="slide">
-  <div class="kicker">06 기대 효과</div>
-  <h2>느낌 → 검증 → <em>최소한의 수정</em></h2>
-  <div class="body cols c3">
-    <div class="card"><span class="num">플레이어에게</span><h3>더 넓어진 수 싸움</h3><p>모든 숫자에 천적이 생겨 <b>안전한 수가 사라졌습니다.</b> 첫 수부터 상대를 읽어야 합니다.</p></div>
-    <div class="card"><span class="num">기능성 목표</span><h3>관점 취하기 강화</h3><p>"1로 6을 노릴까?", "상대가 그걸 노릴까?" <b>상대 입장에서 한 번 더 생각</b>하게 만듭니다.</p></div>
-    <div class="card"><span class="num">다음 단계</span><h3>수정 규칙 플레이테스트</h3><p>원형 규칙으로 다시 플레이테스트하고, 반응이 좋으면 <b>승부수 토큰</b>을 실험합니다.</p></div>
-  </div>
-  <p class="note" style="margin-top:36px">플레이어의 말을 출발점으로, <span>계산으로 확인하고, 규칙은 꼭 필요한 만큼만 바꿉니다.</span></p>
-  <div class="foot"><b>한 끗 차이</b><span>12</span></div>
-</section>
-
-<!-- 13. 마무리 -->
-<section class="slide closing">
+<!-- 8 마무리 -->
+<section class="slide center closing">
   <div class="kicker">한 끗 차이</div>
-  <p class="line" style="margin-top:30px">가장 작은 <em>1</em>도,<br>가장 큰 <em>6</em>을 이길 수 있다.</p>
-  <p class="lead" style="margin-top:40px">감사합니다.</p>
-  <div class="foot"><b>한 끗 차이</b><span>13</span></div>
+  <p class="line" style="margin-top:34px">가장 작은 <em>1</em>도,<br>가장 큰 <em>6</em>을 이길 수 있다.</p>
+  <p style="margin-top:50px;font-size:36px;font-weight:600" class="sub">감사합니다.</p>
 </section>
 
 <script>
-  // 막대 차트 (HTML). 값은 계산 결과 그대로.
-  function bars(id, series, max, ticks, label) {
-    const plot = document.getElementById(id);
-    for (const t of ticks) { const g = document.createElement('div'); g.className = 'gl'; g.style.bottom = (t / max * 100) + '%'; g.innerHTML = `<span>${t}%</span>`; plot.appendChild(g); }
+  // 숫자별 득점 비중 (두 사람이 최선으로 둘 때 계산값)
+  (function () {
+    const plot = document.getElementById('contrib'), max = 40;
+    for (const t of [10, 20, 30, 40]) { const g = document.createElement('div'); g.className = 'gl'; g.style.bottom = (t / max * 100) + '%'; g.innerHTML = `<span>${t}%</span>`; plot.appendChild(g); }
+    const before = [2, 5, 11, 19, 34, 29], after = [11, 5, 11, 22, 30, 21];
     for (let i = 0; i < 6; i++) {
       const grp = document.createElement('div'); grp.className = 'grp';
-      for (const s of series) {
-        const b = document.createElement('div'); b.className = 'bar'; b.style.setProperty('--c', s.color(i)); b.style.height = (s.v[i] / max * 100) + '%';
-        if (label(i, s)) b.innerHTML = `<b>${s.v[i]}%</b>`;
+      [[before, '#8d8d8d'], [after, '#C3BDFF']].forEach(([v, c]) => {
+        const b = document.createElement('div'); b.className = 'bar'; b.style.setProperty('--c', c); b.style.height = (v[i] / max * 100) + '%';
+        if (i === 0) b.innerHTML = `<b>${v[i]}%</b>`;
         grp.appendChild(b);
-      }
+      });
       plot.appendChild(grp);
     }
-  }
-  bars('openChart', [{ v: [48, 9, 26, 1, 16, 0], color: (i) => i === 0 ? '#C3BDFF' : '#8d8d8d' }], 55, [10, 20, 30, 40, 50], () => true);
-  bars('contribChart', [
-    { v: [2, 5, 11, 19, 34, 29], color: () => '#8d8d8d' },
-    { v: [11, 5, 11, 22, 30, 21], color: () => '#C3BDFF' },
-  ], 40, [10, 20, 30, 40], (i) => i === 0 || i === 5);
+  })();
 
   // 한 끗 관계도: 작은 수 → 큰 수 (잡는 방향). 1→6만 포인트 색.
-  const svg = document.getElementById('ring'), NS = 'http://www.w3.org/2000/svg', C = 280, R = 205;
-  svg.innerHTML = `<defs>
-    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d8d8d"/></marker>
-    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C3BDFF"/></marker></defs>`;
-  const pos = (n) => { const a = (-90 + (n - 1) * 60) * Math.PI / 180; return [C + R * Math.cos(a), C + R * Math.sin(a)]; };
-  const el = (t, at, txt) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
-  const edge = (a, b, pts, hot) => {
-    const [x1, y1] = pos(a), [x2, y2] = pos(b), dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), r = 58;
-    el('line', { x1: x1 + dx / L * r, y1: y1 + dy / L * r, x2: x2 - dx / L * (r + 6), y2: y2 - dy / L * (r + 6), stroke: hot ? '#C3BDFF' : '#8d8d8d', 'stroke-width': hot ? 8 : 4, 'marker-end': `url(#${hot ? 'a2' : 'a1'})` });
-    // 점수 라벨: 선 가운데에서 원 바깥쪽으로 살짝
-    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ox = mx - C, oy = my - C, oL = Math.hypot(ox, oy) || 1, k = hot ? 62 : 40;
-    el('text', { x: mx + ox / oL * k - (hot ? 30 : 0), y: my + oy / oL * k + 11 - (hot ? 14 : 0), 'text-anchor': 'middle', 'font-size': hot ? 34 : 28, 'font-weight': 800, fill: hot ? '#C3BDFF' : '#8d8d8d', 'font-family': 'Pretendard' }, hot ? '+7 NEW' : '+' + pts);
-  };
-  [[1, 2, 3], [2, 3, 5], [3, 4, 7], [4, 5, 9], [5, 6, 11]].forEach(([a, b, p]) => edge(a, b, p, false));
-  edge(1, 6, 7, true);
-  for (let n = 1; n <= 6; n++) {
-    const [x, y] = pos(n);
-    el('circle', { cx: x, cy: y, r: 54, fill: n === 1 ? '#C3BDFF' : '#333333', stroke: n === 6 ? '#C3BDFF' : 'none', 'stroke-width': 4 });
-    el('text', { x, y: y + 20, 'text-anchor': 'middle', 'font-size': 58, 'font-weight': 850, fill: n === 1 ? '#111111' : '#F5F5F5', 'font-family': 'Pretendard' }, n);
-  }
-  el('text', { x: C, y: C + 10, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 700, fill: '#8d8d8d', 'font-family': 'Pretendard' }, '화살표 = 잡는 방향');
+  (function () {
+    const svg = document.getElementById('ring'), NS = 'http://www.w3.org/2000/svg', C = 280, R = 200;
+    svg.innerHTML = `<defs>
+      <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d8d8d"/></marker>
+      <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C3BDFF"/></marker></defs>`;
+    const pos = (n) => { const a = (-90 + (n - 1) * 60) * Math.PI / 180; return [C + R * Math.cos(a), C + R * Math.sin(a)]; };
+    const el = (t, at, txt) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); };
+    const edge = (a, b, hot) => {
+      const [x1, y1] = pos(a), [x2, y2] = pos(b), dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), r = 58;
+      el('line', { x1: x1 + dx / L * r, y1: y1 + dy / L * r, x2: x2 - dx / L * (r + 6), y2: y2 - dy / L * (r + 6), stroke: hot ? '#C3BDFF' : '#8d8d8d', 'stroke-width': hot ? 8 : 4, 'marker-end': `url(#${hot ? 'a2' : 'a1'})` });
+    };
+    for (let n = 1; n < 6; n++) edge(n, n + 1, false);
+    edge(1, 6, true);
+    for (let n = 1; n <= 6; n++) {
+      const [x, y] = pos(n);
+      el('circle', { cx: x, cy: y, r: 54, fill: n === 1 ? '#C3BDFF' : '#333333', stroke: n === 6 ? '#C3BDFF' : 'none', 'stroke-width': 4 });
+      el('text', { x, y: y + 20, 'text-anchor': 'middle', 'font-size': 58, 'font-weight': 850, fill: n === 1 ? '#111111' : '#F5F5F5', 'font-family': 'Pretendard' }, n);
+    }
+    el('text', { x: C, y: C + 10, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: '#8d8d8d', 'font-family': 'Pretendard' }, '화살표 = 잡는 방향');
+  })();
 </script>
 </body>
 </html>
