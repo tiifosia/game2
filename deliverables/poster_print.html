@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>한 끗 차이 포스터 (인쇄용)</title>
+<style>
+  /* 인쇄용: 흰 종이 그대로, 넓은 면을 칠하지 않고 선과 글자로만 표현해 잉크를 아낀다 */
+  @font-face { font-family: 'Pretendard'; src: url('fonts/PretendardVariable.woff2') format('woff2'); font-weight: 100 900; }
+  @page { size: A4; margin: 0; }
+  :root { --ink: #111111; --line: #333333; --sub: #8d8d8d; --paper: #FFFFFF; --point: #C3BDFF; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body { font-family: 'Pretendard', sans-serif; color: var(--ink); word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* A4 한 장 안에 9:16 포스터를 가운데 놓는다 */
+  .sheet { width: 210mm; height: 297mm; position: relative; overflow: hidden; }
+  .poster { width: 1080px; height: 1920px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.56); }
+
+  .wrap { height: 100%; padding: 100px 90px 84px; display: flex; flex-direction: column; }
+  .kicker { font-size: 30px; font-weight: 700; color: var(--sub); }
+  h1 { margin-top: 30px; font-size: 200px; line-height: .95; font-weight: 900; letter-spacing: -.055em; }
+  h1 { isolation: isolate; }
+  h1 em { font-style: normal; position: relative; }
+  h1 em::before { content: ''; position: absolute; left: -6px; right: -6px; top: 56%; height: 34%; background: var(--point); z-index: -1; }
+  .slogan { margin-top: 34px; font-size: 50px; font-weight: 750; letter-spacing: -.025em; }
+
+  .how { margin-top: 110px; font-size: 32px; font-weight: 700; color: var(--sub); }
+  .how b { color: var(--ink); }
+  .rules { margin-top: 26px; display: grid; gap: 16px; }
+  .rule { display: flex; align-items: center; justify-content: space-between; gap: 24px; border: 2px solid var(--sub); border-radius: 28px; padding: 26px 38px; }
+  .rule.hot { border: 4px solid var(--point); }
+  .rule h3 { font-size: 30px; font-weight: 700; color: var(--sub); }
+  .rule.hot h3 { color: var(--ink); }
+  .rule.hot h3 span { background: var(--point); padding: 2px 10px; border-radius: 8px; }
+  .rule p { margin-top: 8px; font-size: 38px; font-weight: 800; letter-spacing: -.025em; line-height: 1.2; }
+  .ex { display: flex; align-items: center; gap: 10px; flex: none; }
+  .n { width: 74px; height: 88px; border-radius: 18px; display: grid; place-items: center; font-size: 50px; font-weight: 850; border: 2px solid var(--sub); color: var(--sub); }
+  .n.w { border: 4px solid var(--ink); color: var(--ink); background: var(--point); }
+  .vs { font-size: 24px; font-weight: 700; color: var(--sub); margin: 0 2px; }
+  .pt { width: 104px; text-align: right; font-size: 40px; font-weight: 900; color: var(--ink); }
+  .pt.zero { color: var(--sub); }
+
+  .set { margin-top: 24px; display: flex; gap: 14px; }
+  .set span { flex: 1; text-align: center; border-radius: 999px; border: 2px solid var(--line); padding: 16px 0; font-size: 29px; font-weight: 700; }
+
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--line); padding-top: 34px; }
+  .foot strong { font-size: 40px; font-weight: 850; letter-spacing: -.02em; }
+  .foot span { font-size: 28px; color: var(--sub); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="sheet"><div class="poster"><div class="wrap">
+  <p class="kicker">2인 실시간 숫자 심리전</p>
+  <h1>한 <em>끗</em><br>차이</h1>
+  <p class="slogan">딱 1 차이가, 판을 뒤집는다.</p>
+
+  <p class="how"><b>1~6 중 하나를 몰래 내고,</b> 동시에 공개!</p>
+  <div class="rules">
+    <div class="rule"><div><h3>같은 숫자</h3><p>둘 다 0점</p></div>
+      <div class="ex"><span class="n">4</span><span class="vs">vs</span><span class="n">4</span><span class="pt zero">0</span></div></div>
+    <div class="rule"><div><h3>2 이상 차이</h3><p>큰 숫자가<br>자기 숫자만큼</p></div>
+      <div class="ex"><span class="n w">6</span><span class="vs">vs</span><span class="n">3</span><span class="pt">+6</span></div></div>
+    <div class="rule hot"><div><h3><span>딱 1 차이 = 한 끗 차이</span></h3><p>작은 숫자가<br>두 수의 합을!</p></div>
+      <div class="ex"><span class="n">6</span><span class="vs">vs</span><span class="n w">5</span><span class="pt">+11</span></div></div>
+    <div class="rule hot"><div><h3><span>1과 6도 한 끗 차이</span></h3><p>가장 작은 1이<br>가장 큰 6을 잡는다</p></div>
+      <div class="ex"><span class="n">6</span><span class="vs">vs</span><span class="n w">1</span><span class="pt">+7</span></div></div>
+  </div>
+  <div class="set"><span>숫자는 세트당 한 번씩</span><span>5라운드 × 2세트</span><span>남은 1개는 비밀</span></div>
+
+  <div class="foot"><strong>읽으면 이기고, 읽히면 진다.</strong><span>폰 두 대 · QR로 입장</span></div>
+</div></div></div>
+</body>
+</html>
